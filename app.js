@@ -1,141 +1,232 @@
-// ============================================================
-// app.js — what your site DOES.
-// Plain JavaScript, no libraries, no installs.
-// It uses STARTUP and LISTINGS from data.js (loaded first).
-// ============================================================
-
 (function () {
   "use strict";
 
-  // ----------------------------------------------------------
-  // 1. Saving things in the browser (localStorage).
-  //    This only remembers things on THIS browser on THIS device.
-  //    Your teammates and your customers will NOT see it.
-  //    A real product would need a server and a database for that.
-  // ----------------------------------------------------------
-  const storage = {
-    get: function (key, fallback) {
-      try {
-        const saved = localStorage.getItem(key);
-        return saved === null ? fallback : JSON.parse(saved);
-      } catch (error) {
-        return fallback; // storage blocked or broken: just carry on
-      }
-    },
-    set: function (key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch (error) {
-        // storage blocked (e.g. private window): ignore
-      }
-    }
-  };
+  const serviceGrid = document.getElementById("service-grid");
+  const serviceList = document.getElementById("service-list");
+  const serviceSearch = document.getElementById("service-search");
+  const emptyMessage = document.getElementById("empty-message");
+  const dialog = document.getElementById("request-dialog");
+  const requestForm = document.getElementById("request-form");
+  const requestService = document.getElementById("request-service");
+  const requestContent = document.getElementById("request-content");
+  const requestSuccess = document.getElementById("request-success");
+  const toast = document.getElementById("toast");
+  let toastTimer;
+  let selectedLocation = "";
 
-  let savedIds = storage.get("savedIds", []);
+  document.title = STARTUP.name + " — local help, right when you need it";
 
-  // ----------------------------------------------------------
-  // 2. Put the startup's name and pitch on the page.
-  // ----------------------------------------------------------
-  document.title = STARTUP.name;
-  document.getElementById("brand-name").textContent = STARTUP.name;
-  document.getElementById("tagline").textContent = STARTUP.tagline;
-  document.getElementById("pitch").textContent = STARTUP.pitch;
-
-  // ----------------------------------------------------------
-  // 3. Views: show one section at a time, based on the #link in the address bar.
-  // ----------------------------------------------------------
-  function showView() {
-    const requested = (window.location.hash || "#home").slice(1);
-    const views = document.querySelectorAll("[data-view]");
-    const exists = Array.prototype.some.call(views, function (view) {
-      return view.id === requested;
-    });
-    const current = exists ? requested : "home";
-
-    views.forEach(function (view) {
-      view.hidden = view.id !== current;
-    });
-
-    document.querySelectorAll("nav a").forEach(function (link) {
-      if (link.getAttribute("href") === "#" + current) {
-        link.setAttribute("aria-current", "page");
-      } else {
-        link.removeAttribute("aria-current");
-      }
-    });
-
-    window.scrollTo(0, 0);
+  function makeIcon(service) {
+    const icon = document.createElement("span");
+    icon.className = "service-icon icon-" + service.color;
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = service.icon;
+    return icon;
   }
 
-  window.addEventListener("hashchange", showView);
-
-  // ----------------------------------------------------------
-  // 4. Explore page: build one card per listing.
-  //    We use textContent (not innerHTML) so text is always shown
-  //    as text — a basic security habit.
-  // ----------------------------------------------------------
-  const grid = document.getElementById("listing-grid");
-  const searchBox = document.getElementById("search-box");
-  const emptyMessage = document.getElementById("empty-message");
-  const savedCount = document.getElementById("saved-count");
-
-  function makeCard(item) {
-    const card = document.createElement("article");
-    card.className = "card";
-
-    const tag = document.createElement("span");
-    tag.className = "tag";
-    tag.textContent = item.category;
-
-    const title = document.createElement("h2");
-    title.textContent = item.name;
-
-    const text = document.createElement("p");
-    text.textContent = item.description;
-
-    const isSaved = savedIds.indexOf(item.id) !== -1;
+  function makeRequestButton(service, className) {
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "button secondary";
-    button.textContent = isSaved ? "Saved ✓" : "Save";
-    button.setAttribute("aria-pressed", isSaved ? "true" : "false");
+    button.className = className || "request-link";
+    button.textContent = "Request help →";
+    button.setAttribute("aria-label", "Request " + service.name);
     button.addEventListener("click", function () {
-      toggleSaved(item.id);
+      openRequest(service.id);
     });
+    return button;
+  }
 
-    card.append(tag, title, text, button);
+  function makeServiceCard(service) {
+    const card = document.createElement("article");
+    card.className = "service-card";
+    card.append(makeIcon(service));
+
+    const title = document.createElement("h3");
+    title.textContent = service.name;
+    const description = document.createElement("p");
+    description.textContent = service.description;
+
+    const footer = document.createElement("div");
+    footer.className = "service-card-footer";
+    const price = document.createElement("span");
+    price.className = "price-note";
+    price.textContent = service.price;
+    footer.append(price, makeRequestButton(service));
+    card.append(title, description, footer);
     return card;
   }
 
-  function toggleSaved(id) {
-    if (savedIds.indexOf(id) === -1) {
-      savedIds.push(id);
-    } else {
-      savedIds = savedIds.filter(function (savedId) { return savedId !== id; });
-    }
-    storage.set("savedIds", savedIds);
-    renderListings();
+  function makeServiceRow(service) {
+    const row = document.createElement("article");
+    row.className = "service-row";
+    row.append(makeIcon(service));
+
+    const description = document.createElement("div");
+    const title = document.createElement("h3");
+    title.textContent = service.name;
+    const summary = document.createElement("p");
+    summary.textContent = service.description;
+    description.append(title, summary);
+
+    const category = document.createElement("span");
+    category.className = "service-category";
+    category.textContent = service.category;
+    const price = document.createElement("span");
+    price.className = "price-note";
+    price.textContent = service.price;
+    row.append(description, category, price, makeRequestButton(service));
+    return row;
   }
 
-  function renderListings() {
-    const query = searchBox.value.trim().toLowerCase();
-    const matches = LISTINGS.filter(function (item) {
-      const text = (item.name + " " + item.category + " " + item.description).toLowerCase();
-      return text.indexOf(query) !== -1;
+  function renderServices() {
+    serviceGrid.replaceChildren.apply(serviceGrid, SERVICES
+      .filter(function (service) { return service.featured; })
+      .map(makeServiceCard));
+
+    const query = serviceSearch.value.trim().toLowerCase();
+    const matches = SERVICES.filter(function (service) {
+      return (service.name + " " + service.category + " " + service.description)
+        .toLowerCase().includes(query);
     });
-
-    grid.replaceChildren.apply(grid, matches.map(makeCard));
+    serviceList.replaceChildren.apply(serviceList, matches.map(makeServiceRow));
     emptyMessage.hidden = matches.length > 0;
-    savedCount.textContent = savedIds.length === 0
-      ? "Tap Save on anything you like."
-      : "You've saved " + savedIds.length + " item(s) on this device.";
   }
 
-  searchBox.addEventListener("input", renderListings);
+  function showToast(message) {
+    window.clearTimeout(toastTimer);
+    toast.textContent = message;
+    toast.classList.add("visible");
+    toastTimer = window.setTimeout(function () {
+      toast.classList.remove("visible");
+    }, 3500);
+  }
 
-  // ----------------------------------------------------------
-  // 5. Start up.
-  // ----------------------------------------------------------
-  renderListings();
-  showView();
+  function openRequest(serviceId) {
+    requestForm.reset();
+    document.getElementById("request-location").value = selectedLocation;
+    requestContent.hidden = false;
+    requestSuccess.hidden = true;
+    requestService.value = serviceId;
+    dialog.showModal();
+  }
+
+  SERVICES.forEach(function (service) {
+    const option = document.createElement("option");
+    option.value = service.id;
+    option.textContent = service.name;
+    requestService.append(option);
+  });
+
+  serviceSearch.addEventListener("input", renderServices);
+
+  document.getElementById("location-form").addEventListener("submit", function (event) {
+    event.preventDefault();
+    const location = document.getElementById("location-input").value.trim();
+    if (!location) {
+      document.getElementById("location-input").focus();
+      return;
+    }
+    selectedLocation = location;
+    showToast("Location set to " + location + ". Sample services are shown for demonstration.");
+    document.getElementById("services").scrollIntoView({ behavior: "smooth" });
+  });
+
+  requestForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (!requestForm.reportValidity()) return;
+
+    const formData = new FormData(requestForm);
+    const service = SERVICES.find(function (item) { return item.id === formData.get("service"); });
+    const summary = document.getElementById("success-summary");
+    summary.replaceChildren();
+    [
+      ["Service", service.name],
+      ["Details", formData.get("details")],
+      ["Area", formData.get("location")],
+      ["When", formData.get("when")]
+    ].forEach(function (item) {
+      const line = document.createElement("div");
+      const label = document.createElement("strong");
+      label.textContent = item[0] + ": ";
+      line.append(label, document.createTextNode(item[1]));
+      summary.append(line);
+    });
+    requestContent.hidden = true;
+    requestSuccess.hidden = false;
+  });
+
+  document.getElementById("dialog-close").addEventListener("click", function () {
+    dialog.close();
+  });
+  document.getElementById("success-done").addEventListener("click", function () {
+    dialog.close();
+  });
+  dialog.addEventListener("click", function (event) {
+    if (event.target === dialog) dialog.close();
+  });
+
+  const jobsGrid = document.getElementById("jobs-grid");
+  SAMPLE_JOBS.forEach(function (job) {
+    const card = document.createElement("article");
+    card.className = "job-card";
+
+    const top = document.createElement("div");
+    top.className = "job-card-top";
+    const tag = document.createElement("span");
+    tag.className = "job-tag";
+    tag.textContent = job.tag;
+    const pay = document.createElement("span");
+    pay.className = "job-pay";
+    pay.textContent = job.pay;
+    top.append(tag, pay);
+
+    const title = document.createElement("h3");
+    title.textContent = job.title;
+    const category = document.createElement("p");
+    category.className = "job-category";
+    category.textContent = job.category;
+    const details = document.createElement("p");
+    details.className = "job-details";
+    details.textContent = job.details;
+    const meta = document.createElement("div");
+    meta.className = "job-meta";
+    const distance = document.createElement("span");
+    distance.textContent = "⌖ " + job.distance;
+    const timing = document.createElement("span");
+    timing.textContent = "◷ " + job.timing;
+    meta.append(distance, timing);
+
+    const accept = document.createElement("button");
+    accept.type = "button";
+    accept.className = "button button-green";
+    accept.textContent = "Take this demo job";
+    accept.addEventListener("click", function () {
+      accept.textContent = "Demo acceptance recorded ✓";
+      accept.classList.add("accepted");
+      accept.disabled = true;
+      showToast("Demo only — no real contract was created.");
+    });
+    card.append(top, title, category, details, meta, accept);
+    jobsGrid.append(card);
+  });
+
+  function showPage() {
+    const isDriverPage = window.location.hash === "#drivers" || window.location.hash === "#open-jobs";
+    document.querySelectorAll("[data-page]").forEach(function (page) {
+      page.hidden = (page.id === "drivers") !== isDriverPage;
+    });
+    document.querySelectorAll(".main-nav a").forEach(function (link) {
+      link.removeAttribute("aria-current");
+    });
+    if (window.location.hash === "#drivers" || !window.location.hash) {
+      window.scrollTo(0, 0);
+    } else {
+      const target = document.getElementById(window.location.hash.slice(1));
+      if (target) target.scrollIntoView();
+    }
+  }
+
+  window.addEventListener("hashchange", showPage);
+  renderServices();
+  showPage();
 })();
