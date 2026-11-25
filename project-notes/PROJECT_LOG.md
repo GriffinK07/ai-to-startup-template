@@ -2,8 +2,8 @@
 
 Keep this up to date as you go — a few lines per work session is enough. It's much harder to reconstruct at the end.
 
-**Team name:**
-**Startup name:**
+**Team name: Team Griffin**
+**Startup name: Goodneighbor**
 **Live site link:**
 
 ---
@@ -12,15 +12,25 @@ Keep this up to date as you go — a few lines per work session is enough. It's 
 
 Copy this block for each session.
 
-### Session — [date] — driver: [first name]
+### Session — [November 25, 2026] — driver: [Griffin]
 
-- **Goal for this session:**
+- **Goal for this session: Create first rendition for site**
 - **Key prompts we gave Copilot** (paste the important ones):
-  1.
-  2.
-- **What worked:**
-- **What broke, and how we fixed it:**
-- **Committed?** yes / no — commit message:
+  1.create me a website with the idea simmilar to uber eats, I want the site to always open up as if it is for the customer with a small option in the notes at the bottom that gives access to the portion of the website dedicated to drivers(contractors), the main idea is that contractors can get one time contracts to do general contracting jobs such as snow removal, interloc, landscaping, sod, property maintenance, etc. the websites job is to set the consumer up to be able to put out a request for a job, for example if I need someone to coem sshovel my snow after a storm I would put out a request simmilar to ordering an uber, where a contrator in the area can take it and come do the job for me, create me a base website and we will go from there
+  2.add a tree trimming option, also take out demo prices,
+- **What worked: Site was created, good base**
+- **What broke, and how we fixed it: Some options were unrealistic also pricing was starnge, it was able to quickly fix with small prompts to knitpick**
+- **Committed?** yes  — commit message: "first renition, basic framework is in place"
+
+### Session — [November 25, 2026] — driver: [Griffin]
+
+- **Goal for this session:Clean up the site, make sure everything needed fo the consumer is available**
+- **Key prompts we gave Copilot** (paste the important ones):
+  1.make the completed projects a different page of the website, that you are directed to when you hit the button at the top of the sight, extrapolate on my suggestions and add a sort of "photo slide" that shows completed pservices the site would providerojects in
+  2.take out the green completed projects button in the corner and swap it with a mock login button where you would put your account information in
+- **What worked:Making new pages to the website to declutter the main page**
+- **What broke, and how we fixed it: The AI was editing things in the wrong places, for example aditing the project log instead of the webiste, I told the AI to go back and undoo all changes it has made to the project log, and resent prompts with further specification**
+- **Committed?** yes — commit message: "Cleaned up small issues, added completed projects page and log in option"
 
 ---
 
@@ -28,7 +38,7 @@ Copy this block for each session.
 
 | Date | What went wrong | What we tried | What finally fixed it |
 |---|---|---|---|
-| | | | |
+| November 25, 2026 | Displayed prices were not needed or accurate | Removed the displayed prices because they were not needed for the site's core function | The faulty prices were removed |
 
 ## What a real version would need
 
@@ -36,7 +46,7 @@ Everything we wanted but faked or left out — real logins, a real database, pay
 
 | Feature we faked or skipped | Why a real company would need it | How hard / expensive? |
 |---|---|---|
-| | | |
+| Skipped actually sending a message to local contractors | A real company would need to contact contractors for the site to function | Inexpensive and easy; contractors could receive requests through email or an app |
 
 ## Reflection (fill in at the end)
 

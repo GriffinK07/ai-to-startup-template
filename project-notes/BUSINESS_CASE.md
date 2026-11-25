@@ -4,10 +4,10 @@ Your prototype shows *what* the product looks like. This document explains *why*
 
 ## 1. The idea
 
-- **Customer:** Who exactly is it for?
-- **Problem:** What problem do they have today, and how do they solve it now?
-- **Solution:** What does your product do differently or better?
-- **Revenue:** How does the company make money?
+- **Customer: Both people who need contract work, and contractors** Who exactly is it for?
+- **Problem: People need contract work done, and have trouble connecting with contractors, particularily with one time or short term contracts** What problem do they have today, and how do they solve it now?
+- **Solution: My product connects the contractor and the customer allowing them to solve each others problems** What does your product do differently or better?
+- **Revenue: The company charges a small fee to both the contractor and the contractee** How does the company make money?
 
 ## 2. Where IT creates value
 

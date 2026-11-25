@@ -26,7 +26,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .main-nav a, .header-cta { text-decoration: none; font-size: .88rem; font-weight: 600; }
 .main-nav a { color: #56665d; }
 .main-nav a:hover, .text-link:hover { color: var(--green); }
-.header-cta { padding: 11px 17px; color: white; background: var(--green); border-radius: 8px; }
+.header-cta { padding: 11px 17px; border: 0; color: white; background: var(--green); border-radius: 8px; cursor: pointer; }
 .header-cta:hover, .button-green:hover { background: var(--green-dark); }
 .header-cta span { padding-left: 9px; }
 main { min-height: 65vh; }
@@ -114,7 +114,6 @@ h1, h2, h3, p { margin-top: 0; }
 .service-card h3 { margin: 0 0 6px; font-size: .96rem; letter-spacing: -.025em; }
 .service-card p { margin: 0 0 13px; color: var(--muted); font-size: .75rem; line-height: 1.55; }
 .service-card-footer { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; }
-.price-note { color: #415e4c; font-size: .69rem; font-weight: 680; }
 .request-link { padding: 5px 0 5px 8px; color: var(--green); border: 0; background: none; font-size: .73rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
 .request-link:hover { color: var(--green-dark); text-decoration: underline; }
 .browse-section { padding-top: 78px; }
@@ -127,8 +126,31 @@ h1, h2, h3, p { margin-top: 0; }
 .service-row h3 { margin: 0 0 3px; font-size: .88rem; }
 .service-row p { margin: 0; color: var(--muted); font-size: .75rem; }
 .service-category { color: var(--muted); font-size: .76rem; }
-.service-row .price-note { font-size: .75rem; }
 .empty-message { color: var(--muted); padding: 20px 0; }
+.completed-grid { max-width: 850px; margin: 0 auto; }
+.completed-card { padding: 12px 12px 17px; border: 1px solid var(--line); border-radius: 10px; background: white; }
+.completed-card h3 { margin: 0 0 5px; font-size: .9rem; letter-spacing: -.02em; }
+.completed-card p { margin: 0; color: var(--muted); font-size: .75rem; line-height: 1.55; }
+.completed-page { background: #fff; }
+.completed-hero { padding: 68px max(5.5vw, calc((100vw - 1200px) / 2)); background: #edf4ed; }
+.completed-hero h1 { margin: 0 0 16px; font-size: clamp(2.8rem, 4.5vw, 4rem); line-height: 1.04; letter-spacing: -.075em; }
+.completed-hero h1 span { color: var(--green); }
+.completed-hero > p:not(.eyebrow) { max-width: 580px; margin: 0; color: var(--muted); }
+.completed-gallery { max-width: 1200px; margin: 0 auto; padding: 61px 0 80px; }
+.completed-card img { width: 100%; height: 210px; display: block; margin-bottom: 15px; object-fit: cover; border-radius: 7px; background: #edf0e9; }
+.completed-card a { display: inline-block; margin-top: 10px; color: var(--green); font-size: .68rem; font-weight: 700; text-decoration: none; }
+.completed-card a:hover { text-decoration: underline; }
+.gallery-intro { max-width: 680px; margin: -8px 0 24px; color: var(--muted); font-size: .84rem; }
+.completed-card img { height: clamp(240px, 42vw, 430px); }
+.completed-card h3 { font-size: 1.2rem; }
+.completed-card p { font-size: .84rem; }
+.carousel-controls { display: flex; align-items: center; justify-content: center; gap: 19px; margin-top: 18px; }
+.carousel-arrow { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); background: white; font-size: 1.1rem; cursor: pointer; }
+.carousel-arrow:hover { border-color: #b7cdb9; color: var(--green); background: #f4f8f2; }
+.carousel-pagination { display: flex; align-items: center; gap: 8px; }
+.carousel-pagination button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: #cbd4cb; cursor: pointer; }
+.carousel-pagination button[aria-current="true"] { width: 22px; border-radius: 5px; background: var(--green); }
+.carousel-count { min-width: 38px; color: var(--muted); font-size: .72rem; text-align: center; }
 .how-section { margin-top: 93px; padding: 72px max(5.5vw, calc((100vw - 1200px) / 2)); display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; background: var(--cream); }
 .how-intro { max-width: 345px; }
 .how-intro h2 { margin-bottom: 14px; }
@@ -171,7 +193,6 @@ h1, h2, h3, p { margin-top: 0; }
 .job-card { padding: 19px; border: 1px solid var(--line); border-radius: 10px; }
 .job-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
 .job-tag { padding: 4px 7px; color: #52745a; background: #eff5ee; border-radius: 4px; font-size: .58rem; font-weight: 750; letter-spacing: .06em; }
-.job-pay { color: var(--green); font-size: .9rem; font-weight: 750; }
 .job-card h3 { margin: 0 0 3px; font-size: 1rem; }
 .job-category { margin: 0 0 12px; color: var(--muted); font-size: .73rem; }
 .job-details { min-height: 53px; margin: 0 0 13px; color: #59695f; font-size: .76rem; line-height: 1.6; }
@@ -200,7 +221,7 @@ h1, h2, h3, p { margin-top: 0; }
 .toast.visible { opacity: 1; transform: translateY(0); }
 
 @media (max-width: 1280px) {
-  .hero, .location-strip, .services-section, .browse-section, .jobs-section, .closing-banner, .driver-note { margin-left: 5.5vw; margin-right: 5.5vw; }
+  .hero, .location-strip, .services-section, .browse-section, .completed-gallery, .jobs-section, .closing-banner, .driver-note { margin-left: 5.5vw; margin-right: 5.5vw; }
 }
 @media (max-width: 900px) {
   .hero { min-height: 430px; grid-template-columns: 1fr .9fr; gap: 10px; padding-top: 48px; }
@@ -218,7 +239,7 @@ h1, h2, h3, p { margin-top: 0; }
   .brand { font-size: 1.01rem; gap: 7px; }
   .brand-mark { width: 27px; height: 27px; }
   .main-nav { display: none; }
-  .header-cta { margin-left: auto; padding: 9px 12px; font-size: .77rem; }
+  .header-cta { margin-left: auto; padding: 8px 9px; font-size: .69rem; }
   .hero { display: flex; flex-direction: column; align-items: stretch; gap: 26px; margin: 0 18px; padding: 47px 0 25px; }
   .hero-copy { padding: 0; }
   .hero h1 { font-size: clamp(2.9rem, 12vw, 4rem); }
@@ -236,6 +257,9 @@ h1, h2, h3, p { margin-top: 0; }
   .location-form { width: 100%; flex-basis: 100%; }
   .location-form input { flex: 1; min-width: 0; }
   .services-section, .browse-section, .jobs-section { margin-left: 18px; margin-right: 18px; padding-top: 59px; }
+  .completed-gallery { margin-left: 18px; margin-right: 18px; padding-top: 48px; }
+  .completed-hero { padding: 50px 20px; }
+  .completed-hero h1 { font-size: 2.85rem; }
   .section-heading, .browse-heading { align-items: flex-start; flex-direction: column; gap: 13px; }
   .section-heading h2, .browse-heading h2, .how-intro h2 { font-size: 1.78rem; }
   .text-link { padding: 0; }

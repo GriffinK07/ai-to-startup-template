@@ -16,8 +16,9 @@
     <nav class="main-nav" aria-label="Main navigation">
       <a href="#services">Find a service</a>
       <a href="#how-it-works">How it works</a>
+      <a href="#completed-projects">Completed projects</a>
     </nav>
-    <a class="header-cta" href="#services">Get started <span aria-hidden="true">↗</span></a>
+    <button class="header-cta" id="login-open" type="button" aria-haspopup="dialog">Log in <span aria-hidden="true">↗</span></button>
   </header>
 
   <main>
@@ -92,6 +93,60 @@
       </section>
     </section>
 
+    <section id="completed-projects" class="page completed-page" data-page hidden>
+      <div class="completed-hero">
+        <p class="eyebrow">Finished projects</p>
+        <h1>Jobs worth<br><span>doing right.</span></h1>
+        <p>Examples of the local work GoodNeighbor is built to connect with, from seasonal clean-ups to outdoor maintenance.</p>
+      </div>
+      <section class="completed-gallery" aria-labelledby="completed-gallery-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">Project showcase</p><h2 id="completed-gallery-title">See what a helping hand can do</h2></div>
+          <span class="demo-label">EXAMPLE PHOTOS</span>
+        </div>
+        <p class="gallery-intro">Browse examples of the services available through GoodNeighbor. Photos are illustrative references, not verified GoodNeighbor jobs.</p>
+        <div class="project-carousel" role="region" aria-roledescription="carousel" aria-label="Examples of completed home services">
+          <div class="completed-grid" id="completed-slides">
+          <article class="completed-card" role="group" aria-roledescription="slide" aria-label="1 of 4">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Avenca_da_Praia_by_Malas_a_Montes_-_patio_and_outdoor_dining_area.jpg/960px-Avenca_da_Praia_by_Malas_a_Montes_-_patio_and_outdoor_dining_area.jpg" alt="Finished stone patio and outdoor dining area">
+            <h3>Interlock resanding</h3>
+            <p>Refresh the joints between pavers to tidy up a patio or walkway and help keep the stones in place.</p>
+            <a href="https://commons.wikimedia.org/wiki/File:Avenca_da_Praia_by_Malas_a_Montes_-_patio_and_outdoor_dining_area.jpg" target="_blank" rel="noreferrer">View image source ↗</a>
+          </article>
+          <article class="completed-card" role="group" aria-roledescription="slide" aria-label="2 of 4" hidden>
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Snowplow_Clearing_the_Driveway_%2836b6c718-e879-4939-82fa-5d9accc3a456%29.png/960px-Snowplow_Clearing_the_Driveway_%2836b6c718-e879-4939-82fa-5d9accc3a456%29.png" alt="Snowplow clearing a driveway">
+            <h3>Snow removal</h3>
+            <p>Clear snow from driveways, steps, and walkways so getting in and out is easier after a storm.</p>
+            <a href="https://commons.wikimedia.org/wiki/File:Snowplow_Clearing_the_Driveway_(36b6c718-e879-4939-82fa-5d9accc3a456).png" target="_blank" rel="noreferrer">View image source ↗</a>
+          </article>
+          <article class="completed-card" role="group" aria-roledescription="slide" aria-label="3 of 4" hidden>
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Worker_trimming_a_tree_next_to_a_house.jpg/960px-Worker_trimming_a_tree_next_to_a_house.jpg" alt="Worker trimming a tree beside a house">
+            <h3>Tree trimming</h3>
+            <p>Trim overgrown branches around the home and yard to keep outdoor spaces neat and cared for.</p>
+            <a href="https://commons.wikimedia.org/wiki/File:Worker_trimming_a_tree_next_to_a_house.jpg" target="_blank" rel="noreferrer">View image source ↗</a>
+          </article>
+          <article class="completed-card" role="group" aria-roledescription="slide" aria-label="4 of 4" hidden>
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Man_starting_a_lawn_mower_in_a_green_garden.jpg/960px-Man_starting_a_lawn_mower_in_a_green_garden.jpg" alt="A lawn mower being started in a green garden">
+            <h3>Lawn care</h3>
+            <p>Keep the yard looking cared for with mowing, edging, and a quick tidy-up of clippings.</p>
+            <a href="https://commons.wikimedia.org/wiki/File:Man_starting_a_lawn_mower_in_a_green_garden.jpg" target="_blank" rel="noreferrer">View image source ↗</a>
+          </article>
+          </div>
+          <div class="carousel-controls">
+            <button class="carousel-arrow" id="project-previous" type="button" aria-label="Previous project">←</button>
+            <div class="carousel-pagination" aria-label="Choose a project">
+              <button type="button" aria-label="Show project 1" aria-current="true"></button>
+              <button type="button" aria-label="Show project 2"></button>
+              <button type="button" aria-label="Show project 3"></button>
+              <button type="button" aria-label="Show project 4"></button>
+            </div>
+            <span class="carousel-count" id="project-count" aria-live="polite">1 / 4</span>
+            <button class="carousel-arrow" id="project-next" type="button" aria-label="Next project">→</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
     <section id="drivers" class="page driver-page" data-page hidden>
       <div class="driver-hero">
         <a href="#home" class="back-link">← Back to GoodNeighbor</a>
@@ -116,7 +171,7 @@
       <p>Good help, close to home.</p>
       <a class="contractor-link" href="#drivers">Contractor? Find work <span aria-hidden="true">↗</span></a>
     </div>
-    <div class="footer-bottom"><span>© 2026 GoodNeighbor · Student prototype for BSAD 281 at St. Francis Xavier University.</span><span>Not a real company. All people, jobs and prices shown are fictional.</span></div>
+    <div class="footer-bottom"><span>© 2026 GoodNeighbor · Student prototype for BSAD 281 at St. Francis Xavier University.</span><span>Not a real company. All people and jobs shown are fictional.</span></div>
   </footer>
 
   <dialog class="request-dialog" id="request-dialog" aria-labelledby="request-title">
@@ -143,6 +198,30 @@
       <p>Your sample request is ready to go. In a real service, nearby contractors would be able to review the details and accept the job.</p>
       <div class="success-summary" id="success-summary"></div>
       <button class="button button-dark button-full" id="success-done" type="button">Back to services</button>
+    </div>
+  </dialog>
+
+  <dialog class="request-dialog login-dialog" id="login-dialog" aria-labelledby="login-title">
+    <button class="dialog-close" id="login-dialog-close" type="button" aria-label="Close login form">×</button>
+    <div id="login-content">
+      <p class="eyebrow">Welcome back</p>
+      <h2 id="login-title">Log in to GoodNeighbor</h2>
+      <p class="dialog-intro">Enter account details to preview the sign-in flow.</p>
+      <form id="login-form" autocomplete="off">
+        <label for="login-email">Email address</label>
+        <input id="login-email" name="email" type="email" autocomplete="off" placeholder="you@example.com" required>
+        <label for="login-password">Password</label>
+        <input id="login-password" name="password" type="password" autocomplete="off" placeholder="Enter a password" required>
+        <p class="form-note login-note">Demo only — don't use a real password. This prototype won't save or send your details.</p>
+        <button class="button button-green button-full" type="submit">Preview log in <span aria-hidden="true">→</span></button>
+      </form>
+    </div>
+    <div class="request-success" id="login-success" hidden>
+      <div class="success-mark">✓</div>
+      <p class="eyebrow">Demo sign-in preview</p>
+      <h2 id="login-result-title">That's all for the preview.</h2>
+      <p>Your details were not checked, saved, or sent. Real account sign-in isn't set up yet.</p>
+      <button class="button button-dark button-full" id="login-done" type="button">Close</button>
     </div>
   </dialog>
 

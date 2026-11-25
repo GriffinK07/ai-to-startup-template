@@ -48,10 +48,7 @@
 
     const footer = document.createElement("div");
     footer.className = "service-card-footer";
-    const price = document.createElement("span");
-    price.className = "price-note";
-    price.textContent = service.price;
-    footer.append(price, makeRequestButton(service));
+    footer.append(makeRequestButton(service));
     card.append(title, description, footer);
     return card;
   }
@@ -71,10 +68,7 @@
     const category = document.createElement("span");
     category.className = "service-category";
     category.textContent = service.category;
-    const price = document.createElement("span");
-    price.className = "price-note";
-    price.textContent = service.price;
-    row.append(description, category, price, makeRequestButton(service));
+    row.append(description, category, makeRequestButton(service));
     return row;
   }
 
@@ -165,6 +159,64 @@
     if (event.target === dialog) dialog.close();
   });
 
+  const loginDialog = document.getElementById("login-dialog");
+  const loginForm = document.getElementById("login-form");
+  const loginContent = document.getElementById("login-content");
+  const loginSuccess = document.getElementById("login-success");
+
+  document.getElementById("login-open").addEventListener("click", function () {
+    loginForm.reset();
+    loginContent.hidden = false;
+    loginSuccess.hidden = true;
+    loginDialog.showModal();
+  });
+  loginForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (!loginForm.reportValidity()) return;
+
+    loginForm.reset();
+    loginContent.hidden = true;
+    loginSuccess.hidden = false;
+  });
+  document.getElementById("login-dialog-close").addEventListener("click", function () {
+    loginDialog.close();
+  });
+  document.getElementById("login-done").addEventListener("click", function () {
+    loginDialog.close();
+  });
+  loginDialog.addEventListener("click", function (event) {
+    if (event.target === loginDialog) loginDialog.close();
+  });
+  loginDialog.addEventListener("close", function () {
+    loginForm.reset();
+  });
+
+  const projectSlides = Array.from(document.querySelectorAll(".completed-card"));
+  const projectDots = Array.from(document.querySelectorAll(".carousel-pagination button"));
+  const projectCount = document.getElementById("project-count");
+  let activeProject = 0;
+
+  function showProject(index) {
+    activeProject = (index + projectSlides.length) % projectSlides.length;
+    projectSlides.forEach(function (slide, slideIndex) {
+      slide.hidden = slideIndex !== activeProject;
+      projectDots[slideIndex].setAttribute("aria-current", slideIndex === activeProject ? "true" : "false");
+    });
+    projectCount.textContent = (activeProject + 1) + " / " + projectSlides.length;
+  }
+
+  document.getElementById("project-previous").addEventListener("click", function () {
+    showProject(activeProject - 1);
+  });
+  document.getElementById("project-next").addEventListener("click", function () {
+    showProject(activeProject + 1);
+  });
+  projectDots.forEach(function (dot, index) {
+    dot.addEventListener("click", function () {
+      showProject(index);
+    });
+  });
+
   const jobsGrid = document.getElementById("jobs-grid");
   SAMPLE_JOBS.forEach(function (job) {
     const card = document.createElement("article");
@@ -175,10 +227,7 @@
     const tag = document.createElement("span");
     tag.className = "job-tag";
     tag.textContent = job.tag;
-    const pay = document.createElement("span");
-    pay.className = "job-pay";
-    pay.textContent = job.pay;
-    top.append(tag, pay);
+    top.append(tag);
 
     const title = document.createElement("h3");
     title.textContent = job.title;
@@ -212,13 +261,20 @@
 
   function showPage() {
     const isDriverPage = window.location.hash === "#drivers" || window.location.hash === "#open-jobs";
+    const isCompletedPage = window.location.hash === "#completed-projects";
     document.querySelectorAll("[data-page]").forEach(function (page) {
-      page.hidden = (page.id === "drivers") !== isDriverPage;
+      if (isDriverPage) {
+        page.hidden = page.id !== "drivers";
+      } else if (isCompletedPage) {
+        page.hidden = page.id !== "completed-projects";
+      } else {
+        page.hidden = page.id !== "home";
+      }
     });
     document.querySelectorAll(".main-nav a").forEach(function (link) {
       link.removeAttribute("aria-current");
     });
-    if (window.location.hash === "#drivers" || !window.location.hash) {
+    if (window.location.hash === "#drivers" || window.location.hash === "#completed-projects" || !window.location.hash) {
       window.scrollTo(0, 0);
     } else {
       const target = document.getElementById(window.location.hash.slice(1));
