@@ -152,7 +152,7 @@
         <a href="#home" class="back-link">← Back to GoodNeighbor</a>
         <p class="eyebrow">For independent contractors</p>
         <h1>Good work is<br><span>right around the corner.</span></h1>
-        <p>Find one-time jobs in your area, choose the work that fits your skills, and make your own schedule.</p>
+        <p>GoodNeighbor is designed to give independent contractors another way to connect with nearby homeowners who need help. Browse one-time jobs — from seasonal yard work to snow clearing — and consider only opportunities that fit your skills and availability. There’s no long-term schedule to commit to, so you stay in control of the work you choose. This preview uses sample listings only; real customer requests aren’t sent here yet.</p>
         <a class="button button-dark" href="#open-jobs">Browse open jobs <span aria-hidden="true">↓</span></a>
         <div class="driver-benefits"><span>✓ No long-term commitments</span><span>✓ Pick the jobs you want</span><span>✓ Work on your schedule</span></div>
       </div>
@@ -162,6 +162,14 @@
         <div class="jobs-grid" id="jobs-grid"></div>
       </section>
       <section class="driver-note"><span class="note-icon">✳</span><div><h2>Built for the way you work.</h2><p>GoodNeighbor connects neighbors with independent contractors for individual jobs — from snow clearing to property upkeep. No ongoing schedule required.</p></div></section>
+      <section class="contractor-get-started-section" aria-labelledby="contractor-get-started-title">
+        <div>
+          <p class="eyebrow">For local contractors</p>
+          <h2 id="contractor-get-started-title">Ready to get started?</h2>
+          <p>Preview contractor account setup. Your details are only requested if you choose Get started; no real account is created.</p>
+        </div>
+        <button class="button button-green contractor-get-started" id="contractor-get-started" type="button" aria-haspopup="dialog" aria-controls="contractor-start-dialog">Get started <span aria-hidden="true">→</span></button>
+      </section>
     </section>
   </main>
 
@@ -222,6 +230,32 @@
       <h2 id="login-result-title">That's all for the preview.</h2>
       <p>Your details were not checked, saved, or sent. Real account sign-in isn't set up yet.</p>
       <button class="button button-dark button-full" id="login-done" type="button">Close</button>
+    </div>
+  </dialog>
+
+  <dialog class="request-dialog login-dialog" id="contractor-start-dialog" aria-labelledby="contractor-start-dialog-title">
+    <button class="dialog-close" id="contractor-start-dialog-close" type="button" aria-label="Close contractor sign-up form">×</button>
+    <div id="contractor-start-content">
+      <p class="eyebrow">Join your local network</p>
+      <h2 id="contractor-start-dialog-title">Get started as a contractor</h2>
+      <p class="dialog-intro">Create a preview account to see how joining GoodNeighbor could begin.</p>
+      <form id="contractor-start-form" autocomplete="off">
+        <label for="contractor-start-name">Name</label>
+        <input id="contractor-start-name" name="name" type="text" autocomplete="off" placeholder="e.g. Alex" required>
+        <label for="contractor-start-email">Email address</label>
+        <input id="contractor-start-email" name="email" type="email" autocomplete="off" placeholder="you@example.com" required>
+        <label for="contractor-start-password">Create a password</label>
+        <input id="contractor-start-password" name="password" type="password" autocomplete="off" placeholder="Choose a password" required>
+        <p class="form-note">Demo only — use fake details, not a real password. This won't create an account or save or send your information.</p>
+        <button class="button button-green button-full" type="submit">Preview account setup <span aria-hidden="true">→</span></button>
+      </form>
+    </div>
+    <div class="request-success" id="contractor-start-success" hidden>
+      <div class="success-mark">✓</div>
+      <p class="eyebrow">Account setup preview</p>
+      <h2>You're ready to get started.</h2>
+      <p>This was only a preview. No account was created, and your details weren't saved or sent.</p>
+      <button class="button button-dark button-full" id="contractor-start-done" type="button">Close</button>
     </div>
   </dialog>
 

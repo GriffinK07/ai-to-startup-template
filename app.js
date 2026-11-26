@@ -164,12 +164,14 @@
   const loginContent = document.getElementById("login-content");
   const loginSuccess = document.getElementById("login-success");
 
-  document.getElementById("login-open").addEventListener("click", function () {
+  function openLoginDialog() {
     loginForm.reset();
     loginContent.hidden = false;
     loginSuccess.hidden = true;
     loginDialog.showModal();
-  });
+  }
+
+  document.getElementById("login-open").addEventListener("click", openLoginDialog);
   loginForm.addEventListener("submit", function (event) {
     event.preventDefault();
     if (!loginForm.reportValidity()) return;
@@ -189,6 +191,38 @@
   });
   loginDialog.addEventListener("close", function () {
     loginForm.reset();
+  });
+
+  const contractorStartDialog = document.getElementById("contractor-start-dialog");
+  const contractorStartForm = document.getElementById("contractor-start-form");
+  const contractorStartContent = document.getElementById("contractor-start-content");
+  const contractorStartSuccess = document.getElementById("contractor-start-success");
+
+  document.getElementById("contractor-get-started").addEventListener("click", function () {
+    contractorStartForm.reset();
+    contractorStartContent.hidden = false;
+    contractorStartSuccess.hidden = true;
+    contractorStartDialog.showModal();
+  });
+  contractorStartForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (!contractorStartForm.reportValidity()) return;
+
+    contractorStartForm.reset();
+    contractorStartContent.hidden = true;
+    contractorStartSuccess.hidden = false;
+  });
+  document.getElementById("contractor-start-dialog-close").addEventListener("click", function () {
+    contractorStartDialog.close();
+  });
+  document.getElementById("contractor-start-done").addEventListener("click", function () {
+    contractorStartDialog.close();
+  });
+  contractorStartDialog.addEventListener("click", function (event) {
+    if (event.target === contractorStartDialog) contractorStartDialog.close();
+  });
+  contractorStartDialog.addEventListener("close", function () {
+    contractorStartForm.reset();
   });
 
   const projectSlides = Array.from(document.querySelectorAll(".completed-card"));

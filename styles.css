@@ -178,13 +178,14 @@ h1, h2, h3, p { margin-top: 0; }
 .contractor-link:hover { text-decoration: underline; }
 .contractor-link span { padding-left: 5px; }
 .footer-bottom { display: flex; justify-content: space-between; gap: 15px; margin-top: 17px; padding-top: 15px; border-top: 1px solid #e8e9e3; color: #7d8981; font-size: .65rem; }
-.driver-page { background: #fff; }
-.driver-hero { position: relative; padding: 42px max(5.5vw, calc((100vw - 1200px) / 2)) 49px; background: #edf4ed; }
-.back-link { display: inline-block; margin-bottom: 48px; color: var(--green); text-decoration: none; font-size: .8rem; font-weight: 650; }
+.driver-page { background: #fbfcfb; }
+.driver-hero { position: relative; padding: 42px max(5.5vw, calc((100vw - 1200px) / 2)) 49px; background: #eaf3f1; }
+.back-link { display: inline-block; margin-bottom: 48px; color: #2f706b; text-decoration: none; font-size: .8rem; font-weight: 650; }
 .driver-hero h1 { font-size: clamp(2.8rem, 4.5vw, 4rem); }
-.driver-hero > p:not(.eyebrow) { max-width: 535px; color: var(--muted); font-size: .95rem; line-height: 1.8; }
+.driver-hero h1 span { color: #2f706b; }
+.driver-hero > p:not(.eyebrow) { max-width: 620px; color: var(--muted); font-size: .95rem; line-height: 1.8; }
 .driver-hero > .button { margin: 6px 0 23px; }
-.driver-benefits { display: flex; flex-wrap: wrap; gap: 23px; color: #53685a; font-size: .72rem; }
+.driver-benefits { display: flex; flex-wrap: wrap; gap: 23px; color: #456b67; font-size: .72rem; }
 .jobs-section { padding-top: 61px; padding-bottom: 24px; }
 .jobs-section .section-heading { align-items: center; margin-bottom: 7px; }
 .jobs-section .muted { color: var(--muted); font-size: .81rem; }
@@ -192,7 +193,7 @@ h1, h2, h3, p { margin-top: 0; }
 .jobs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 22px; }
 .job-card { padding: 19px; border: 1px solid var(--line); border-radius: 10px; }
 .job-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
-.job-tag { padding: 4px 7px; color: #52745a; background: #eff5ee; border-radius: 4px; font-size: .58rem; font-weight: 750; letter-spacing: .06em; }
+.job-tag { padding: 4px 7px; color: #426d69; background: #edf5f3; border-radius: 4px; font-size: .58rem; font-weight: 750; letter-spacing: .06em; }
 .job-card h3 { margin: 0 0 3px; font-size: 1rem; }
 .job-category { margin: 0 0 12px; color: var(--muted); font-size: .73rem; }
 .job-details { min-height: 53px; margin: 0 0 13px; color: #59695f; font-size: .76rem; line-height: 1.6; }
@@ -202,6 +203,11 @@ h1, h2, h3, p { margin-top: 0; }
 .driver-note { max-width: 1200px; margin: 48px auto 70px; padding: 23px; display: flex; align-items: flex-start; gap: 15px; border-radius: 10px; background: var(--cream); }
 .driver-note h2 { margin: 2px 0 5px; font-size: .95rem; }
 .driver-note p { max-width: 790px; margin: 0; color: var(--muted); font-size: .8rem; line-height: 1.7; }
+.contractor-get-started-section { width: min(760px, calc(100% - 36px)); margin: 0 auto 75px; padding: 38px 32px; display: flex; flex-direction: column; align-items: center; gap: 18px; border: 1px solid #dfe9e6; border-radius: 14px; background: #f0f6f4; box-shadow: 0 12px 32px #1d30290b; text-align: center; }
+.contractor-get-started-section > div { width: 100%; max-width: 570px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.contractor-get-started-section h2 { margin: 0 0 9px; font-size: 1.8rem; letter-spacing: -.05em; }
+.contractor-get-started-section > div > p:last-child { margin: 0; color: var(--muted); font-size: .84rem; line-height: 1.7; }
+.contractor-get-started-section .contractor-get-started { min-width: 170px; align-self: center; justify-content: center; margin: 0 auto; }
 .request-dialog { width: min(560px, calc(100% - 30px)); max-height: min(90vh, 760px); padding: 33px; overflow-y: auto; border: 0; border-radius: 14px; color: var(--ink); box-shadow: 0 22px 70px #12251a40; }
 .request-dialog::backdrop { background: #17281f91; backdrop-filter: blur(2px); }
 .dialog-close { position: absolute; top: 14px; right: 15px; width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 50%; color: #64746a; background: #f2f4ef; font-size: 1.4rem; cursor: pointer; }
@@ -298,6 +304,8 @@ h1, h2, h3, p { margin-top: 0; }
   .jobs-section { padding-top: 49px; }
   .jobs-grid { grid-template-columns: 1fr; }
   .driver-note { margin: 33px 18px 48px; padding: 17px; }
+  .contractor-get-started-section { margin: 0 auto 48px; padding: 26px 18px; }
+  .contractor-get-started { width: min(100%, 240px); }
   .request-dialog { padding: 28px 20px 21px; }
   .request-dialog h2 { font-size: 1.5rem; }
   .form-row { grid-template-columns: 1fr; gap: 0; }

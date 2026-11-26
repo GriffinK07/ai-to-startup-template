@@ -32,6 +32,16 @@ Copy this block for each session.
 - **What broke, and how we fixed it: The AI was editing things in the wrong places, for example aditing the project log instead of the webiste, I told the AI to go back and undoo all changes it has made to the project log, and resent prompts with further specification**
 - **Committed?** yes — commit message: "Cleaned up small issues, added completed projects page and log in option"
 
+### Session — [November 26, 2026] — driver: [Griffin]
+
+- **Goal for this session: Fix the contractor page layout and sign-up flow**
+- **Key prompts we gave Copilot** (paste the important ones):
+  1. Center the contractor Get Started section and open account setup in a popup when its button is clicked.
+  2. Restore the earlier contractor page after an overloaded prompt affected other parts of the website.
+- **What worked: Giving smaller, more specific prompts made it easier to fix one part of the contractor page at a time and check each change.**
+- **What broke, and how we fixed it: Overloaded prompts caused changes to break other parts of the website. We restored the previous working version and split the work into smaller, more specific tasks.**
+- **Committed?** yes — commit message: "Centered contractor Get Started section and added account setup popup"
+
 ---
 
 ## Things that broke (running list)
@@ -39,6 +49,7 @@ Copy this block for each session.
 | Date | What went wrong | What we tried | What finally fixed it |
 |---|---|---|---|
 | November 25, 2026 | Displayed prices were not needed or accurate | Removed the displayed prices because they were not needed for the site's core function | The faulty prices were removed |
+| November 26, 2026 | Adding too many changes in one prompt broke the site | Restored the previous working version | Split the request into smaller, more specific tasks |
 
 ## What a real version would need
 
