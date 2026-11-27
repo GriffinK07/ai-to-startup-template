@@ -1,10 +1,10 @@
 # Project log
 
-Keep this up to date as you go — a few lines per work session is enough. It's much harder to reconstruct at the end.
+
 
 - **Team name:** Team Griffin
 - **Startup name:** Goodneighbor
-- **Live site link:**
+- **Live site link:https://griffink07.github.io/ai-to-startup-template/**
 
 ---
 
